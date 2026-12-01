@@ -103,6 +103,11 @@ host=${MYSQL_HOST}
 user=${MYSQL_USER}
 password=$(cat "${MYSQL_PASSWORD_FILE}")
 EOF
+    # MariaDB client 11.4+ verifies the server certificate by default, which
+    # fails against servers using a self-signed certificate
+    if [ "${MYSQL_SSL_VERIFY:-false}" != "true" ]; then
+        echo "ssl-verify-server-cert=off" >> "$mysql_config"
+    fi
     chmod 600 "$mysql_config"
 
     # Restore database

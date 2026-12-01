@@ -101,6 +101,7 @@ Required (at least one set):
 Optional:
 - `BACKUP_TIME`: Cron schedule for backups (default: "0 3 * * *")
 - `CLEANUP_OLDER_THAN`: Days to keep backups
+- `MYSQL_SSL_VERIFY`: Set to `true` to verify the database server's TLS certificate (default: `false`, so servers with a self-signed certificate work; the connection is still encrypted when the server supports TLS)
 
 ### Backup Format
 

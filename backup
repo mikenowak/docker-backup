@@ -49,6 +49,11 @@ host=${MYSQL_HOST}
 user=${MYSQL_USER}
 password=${MYSQL_PWD}
 EOF
+        # MariaDB client 11.4+ verifies the server certificate by default, which
+        # fails against servers using a self-signed certificate
+        if [ "${MYSQL_SSL_VERIFY:-false}" != "true" ]; then
+            echo "ssl-verify-server-cert=off" >> "$MYCNF"
+        fi
         chmod 600 "$MYCNF"
 
         if ! mysqldump --defaults-file="$MYCNF" \
@@ -56,6 +61,8 @@ EOF
             --single-transaction \
             --default-character-set=utf8mb4 \
             "${MYSQL_DATABASE}" | bzip2 -c > "${BACKUP_DIR}/db_${TIMESTAMP}.sql.bz2"; then
+            # Remove the credentials file and the incomplete dump
+            rm -f "$MYCNF" "${BACKUP_DIR}/db_${TIMESTAMP}.sql.bz2"
             log_error "Failed to create database backup"
             SUCCESS=false
             return 1

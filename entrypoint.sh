@@ -35,6 +35,7 @@ EOF
         [ -n "$MYSQL_USER" ] && echo "MYSQL_USER=${MYSQL_USER}"
         [ -n "$MYSQL_DATABASE" ] && echo "MYSQL_DATABASE=${MYSQL_DATABASE}"
         [ -n "$MYSQL_PASSWORD_FILE" ] && echo "MYSQL_PASSWORD_FILE=${MYSQL_PASSWORD_FILE}"
+        [ -n "$MYSQL_SSL_VERIFY" ] && echo "MYSQL_SSL_VERIFY=${MYSQL_SSL_VERIFY}"
         [ -n "$APP_DIRECTORY" ] && echo "APP_DIRECTORY=${APP_DIRECTORY}"
         [ -n "$CLEANUP_OLDER_THAN" ] && echo "CLEANUP_OLDER_THAN=${CLEANUP_OLDER_THAN}"
     } >> "$CRON_FILE"
