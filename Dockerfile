@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache mysql-client mariadb-connector-c bzip2 bash
 COPY entrypoint.sh /entrypoint.sh
 COPY backup restore /usr/local/bin/
